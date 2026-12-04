@@ -48,26 +48,21 @@
   <div class="prize-box">
     <strong>The prize</strong>
     <p>
-      The winning team gets an all-expenses-paid trip to NeurIPS 2026 in Paris, a poster slot,
+      The winning team gets an all-expenses-paid trip to NeurIPS 2026 in Paris,
       a 5-minute lightning oral presentation at the AI for Meta&#8209;Science workshop on December 13,
       and a winner&rsquo;s certificate.
     </p>
   </div>
 
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://luma.com/6b08hj2b" target="_blank" rel="noopener">Kick-off &amp; waitlist (Luma)</a>
-    <a class="btn btn-outline" href="https://ai4metascience-hackathon.stockholm.ai/" target="_blank" rel="noopener">Hackathon website</a>
-    <a class="btn btn-outline" href="https://ai4metascience-hackathon.stockholm.ai/assets/AI4MetaScience_Hackathon_Tasks.pdf" target="_blank" rel="noopener">Task brief (PDF)</a>
+    <a class="btn btn-primary" href="https://ai4metascience-hackathon.stockholm.ai/" target="_blank" rel="noopener">Website (Stockholm AI)</a>
+    <a class="btn btn-outline" href="https://luma.com/6b08hj2b" target="_blank" rel="noopener">Registration</a>
+    <a class="btn btn-outline" href="https://swedenaifactory.se/event/ai-for-meta-science-hackathon-2026/" target="_blank" rel="noopener">Sweden AI Factory</a>
   </div>
-  <p class="note">
-    If the kick-off is full, join the waitlist on Luma and you will be notified when a spot opens.
-    The hackathon is also listed on the
-    <a href="https://swedenaifactory.se/event/ai-for-meta-science-hackathon-2026/" target="_blank" rel="noopener">Sweden AI Factory event page</a>.
-  </p>
 </section>
 
 <section id="dates" class="section">
-  <h2>Key Dates <span class="muted-inline">(Stockholm time, CET)</span></h2>
+  <h2>Key Dates <span class="muted-inline">(CET)</span></h2>
   <table class="dates-table">
     <tbody>
       <tr><td>Kick-off (in person)</td><td>Tuesday, November 10, 17:30&ndash;20:00, at RISE KTH, Drottning Kristinas v&auml;g 61, Stockholm. Food and drinks provided.</td></tr>
@@ -80,56 +75,57 @@
 </section>
 
 <section id="tasks" class="section">
-  <h2>Three Tasks</h2>
+  <h2>Tasks</h2>
   <p>
-    Each task asks you to build a working tool, and each one addresses a theme from our <a href="cfp.html#tracks">call for papers</a>.
-    The <a href="https://ai4metascience-hackathon.stockholm.ai/assets/AI4MetaScience_Hackathon_Tasks.pdf">task brief</a>
-    gives full requirements.
+    Each of the three tasks asked teams to build a working tool, and each one addresses a theme from our <a href="cfp.html#tracks">call for papers</a>.
   </p>
   <div class="tracks tracks-3">
     <div class="track-card task-card">
       <h3>1. Ideation stress-test tool</h3>
-      <p class="task-ask"><strong>Build</strong> a tool where a researcher pastes in one research question and gets an early check on whether it is worth pursuing.</p>
-      <p class="task-label">It must</p>
-      <ul>
-        <li>Extract and restate the key terms, flagging any that are ambiguous or used inconsistently in the literature</li>
-        <li>Surface the implicit assumptions baked into the question</li>
-        <li>Identify the evidence or data needed to answer it, and flag if that evidence is unlikely to be obtainable</li>
-        <li>Recommend <em>proceed</em>, <em>narrow</em>, <em>revise</em>, or <em>stop</em>, with reasoning</li>
-      </ul>
-      <p class="task-label">Success criterion</p>
-      <p>Given a deliberately vague or overly broad question, it gives specific, actionable critique (&ldquo;your term &lsquo;engagement&rsquo; is used in three different senses in the literature&rdquo;), not generic advice (&ldquo;consider clarifying your terms&rdquo;).</p>
-      <p class="note">Related workshop theme: evaluating research ideas and AI scientists.</p>
+      <p>A researcher pastes in one research question and gets an early, specific check on whether it is worth pursuing: ambiguous terms, hidden assumptions, the evidence needed, and a recommendation to proceed, narrow, revise, or stop.</p>
     </div>
     <div class="track-card task-card">
       <h3>2. Provenance-preserving lab notebook</h3>
-      <p class="task-ask"><strong>Build</strong> a lightweight logging wrapper around one AI-assisted research task, for example an agent cleaning data, running experiments, or iterating on a model.</p>
-      <p class="task-label">It must automatically capture</p>
-      <ul>
-        <li>Each plan or hypothesis proposed, and the reasoning behind it</li>
-        <li>What was actually run: code, parameters, data version</li>
-        <li>What failed or contradicted expectations, and how the plan changed in response</li>
-        <li>A timeline a human can walk back through to see the decision path, not just the final output</li>
-      </ul>
-      <p class="task-label">Success criterion</p>
-      <p>A reviewer who wasn&rsquo;t present can read the log and answer &ldquo;why did they change approach at step 4?&rdquo; without asking the researcher.</p>
-      <p class="note">Related workshop theme: reproducibility and accountability.</p>
+      <p>A logging wrapper around one AI-assisted research task that records each plan, what was actually run, what failed, and how the plan changed, so a reviewer who was not present can follow the decision path.</p>
     </div>
     <div class="track-card task-card">
       <h3>3. Claim-to-evidence linker</h3>
-      <p class="task-ask"><strong>Build</strong> a tool that takes one paper or preprint and, for each major claim, locates and links its exact evidence: a specific figure, table, results paragraph, or code path.</p>
-      <p class="task-label">It must flag</p>
-      <ul>
-        <li>Claims with no traceable supporting evidence in the document</li>
-        <li>Claims whose evidence is weaker than the stated confidence (&ldquo;we show X&rdquo; backed only by a single small-n experiment)</li>
-        <li>What was checked and what remains unverified</li>
-      </ul>
-      <p class="task-label">Success criterion</p>
-      <p>The output is a claim map (claim &rarr; evidence &rarr; confidence/caveat), not a single score, so the reader can inspect each link individually.</p>
-      <p class="note">Related workshop theme: AI-assisted peer review and verification.</p>
+      <p>A tool that takes one paper and links each major claim to its exact evidence (a figure, table, results paragraph, or code path), flagging claims that are unsupported or stated more confidently than the evidence allows.</p>
     </div>
   </div>
+  <div class="cta-row">
+    <a class="btn btn-outline" href="https://ai4metascience-hackathon.stockholm.ai/assets/AI4MetaScience_Hackathon_Tasks.pdf" target="_blank" rel="noopener">Task brief (PDF)</a>
+  </div>
+</section>
 
+<section id="results" class="section">
+  <h2>Results</h2>
+  <div class="winner-box">
+    <p class="winner-label">Winner</p>
+    <h3>Onus <span class="winner-by">by <a href="https://www.linkedin.com/in/avinashranganath/" target="_blank" rel="noopener">Avinash Ranganath</a></span></h3>
+    <p>
+      Onus checks whether a paper&rsquo;s claims are backed by its evidence and code. A language
+      model finds the claims and their evidence; code then verifies references, recomputes
+      numbers, and reruns code in a sandbox, giving each claim a verdict with clickable evidence.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://cspaper.org/openprint/20261204.0001v1" target="_blank" rel="noopener">Paper on OpenPrint</a>
+      <a class="btn btn-outline" href="https://www.onuscheck.com/" target="_blank" rel="noopener">Try Onus</a>
+    </div>
+  </div>
+  <div class="runner-up">
+    <p><strong>2nd:</strong> The Model Proposes, Code Checks, by Arnab Barua</p>
+    <div class="cta-row">
+      <a class="btn btn-sm btn-primary" href="https://cspaper.org/openprint/20261130.0001v1" target="_blank" rel="noopener">Paper on OpenPrint</a>
+      <a class="btn btn-sm btn-outline" href="https://github.com/arnabfly/llm-proposes-code-proves" target="_blank" rel="noopener">Code</a>
+    </div>
+  </div>
+  <div class="runner-up">
+    <p><strong>3rd:</strong> Provenance Notebook, by Antonio Mangoni of Team Forking Paths</p>
+    <div class="cta-row">
+      <a class="btn btn-sm btn-outline" href="https://github.com/antoniomangoni/provenance-notebook" target="_blank" rel="noopener">Code</a>
+    </div>
+  </div>
 </section>
 
 <section id="organizers" class="section">
