@@ -9,6 +9,8 @@ Live at: https://ai4metascience.github.io/ (once deployed — see below)
 
 - `index.html` — welcome page (about, dates, speakers, schedule, organizers, contact)
 - `cfp.html` — full call for papers (scope, tracks, submission guidelines, dates, FAQ)
+- `papers.html` — accepted papers (title + authors, linked to OpenReview, with a search box)
+- `nav.js` — closes the "Papers" dropdown in the header on outside click / Escape
 - `style.css` — all styling
 - `.nojekyll` — tells GitHub Pages to serve files as-is (no Jekyll build)
 
