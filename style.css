@@ -38,7 +38,6 @@ a:hover { text-decoration: underline; }
   color: #fff;
   text-align: center;
   padding: 3.5rem 1.25rem 3rem;
-  overflow: hidden;
 }
 /* phones: the wide image would crop to its empty centre, so use a portrait version */
 @media (max-width: 720px) {
@@ -94,12 +93,36 @@ a:hover { text-decoration: underline; }
 .btn-primary { background: var(--accent); color: #fff; border: 1.5px solid var(--accent); }
 .btn-primary:hover { background: var(--accent-light); border-color: var(--accent-light); }
 
+/* "Papers" dropdown in the header nav (a <details>, so it works without JS) */
+.nav-menu { position: relative; }
+.nav-menu summary { list-style: none; cursor: pointer; user-select: none; }
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu summary::after {
+  content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.55em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-0.2em) rotate(45deg); transition: transform 0.15s ease;
+}
+.nav-menu[open] summary { background: rgba(255,255,255,0.14); }
+.nav-menu[open] summary::after { transform: translateY(0.05em) rotate(-135deg); }
+.nav-menu-list {
+  position: absolute; top: calc(100% + 0.5rem); left: 50%; transform: translateX(-50%);
+  z-index: 20; min-width: 12.5rem; padding: 0.35rem;
+  background: #fff; border-radius: 8px; text-align: left;
+  box-shadow: 0 10px 30px rgba(15, 35, 60, 0.28);
+}
+.nav-menu-list a {
+  display: block; padding: 0.55rem 0.9rem; border-radius: 5px;
+  color: var(--accent); font-weight: 600; font-size: 1rem; white-space: nowrap;
+}
+.nav-menu-list a:hover { background: var(--accent-bg); text-decoration: none; }
+
 /* phones: compact nav pills so the header doesn't fill the screen */
 @media (max-width: 720px) {
   .hero { padding: 3rem 0.9rem 1.6rem; }
   .hero-kicker { margin-bottom: 1.1rem; }
   .hero-buttons { gap: 0.4rem; }
   .hero-buttons .btn { padding: 0.32rem 0.75rem; font-size: 0.86rem; border-width: 1px; border-radius: 999px; }
+  .nav-menu-list a { font-size: 0.92rem; padding: 0.5rem 0.8rem; }
 }
 
 /* ---------- Sponsors ---------- */
@@ -269,6 +292,12 @@ table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
   #speakers .people-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 }
 
+/* Organizers: six people as two balanced rows of 3 (auto-fit would leave 5 + 1) */
+#organizers .people-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1.5rem; }
+@media (max-width: 560px) {
+  #organizers .people-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+}
+
 .person {
   text-align: center;
   padding: 1rem 0.6rem;
@@ -393,3 +422,36 @@ main { padding-bottom: 3.5rem; }
   .winner-box { padding: 1rem 1.1rem; }
   .winner-box h3 { font-size: 1.6rem; }
 }
+
+/* ---------- Accepted papers (papers.html) ---------- */
+
+.paper-search {
+  display: flex; align-items: center; gap: 1rem;
+  max-width: 52rem; margin: 1.6rem 0 0.4rem;
+}
+.paper-search input {
+  flex: 1; min-width: 0;
+  padding: 0.6rem 0.9rem 0.6rem 2.5rem;
+  font: inherit; font-size: 1rem; color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  background: #fbfcfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") 0.85rem center / 1.05rem no-repeat;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.paper-search input:focus {
+  outline: none; border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px rgba(45, 107, 163, 0.15);
+}
+.paper-count { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.paper-count:empty { display: none; }
+
+.paper-list { list-style: none; max-width: 52rem; margin: 0; padding: 0; }
+.paper { padding: 1.15rem 0 1.1rem; border-bottom: 1px solid var(--border); }
+.paper:last-child { border-bottom: 0; }
+.paper-title {
+  font-family: var(--display-font);
+  font-size: 1.18rem; font-weight: 700; line-height: 1.35;
+  color: var(--accent);
+}
+.paper-title:hover { color: var(--accent-light); text-decoration: none; }
+.paper-authors { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.paper-empty { color: var(--muted); font-style: italic; margin: 1.5rem 0; }
