@@ -286,16 +286,10 @@ table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
   margin: 1.5rem 0 1rem;
 }
 
-/* Speakers grid on the homepage: one row of 6 on desktop */
-#speakers .people-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
-@media (max-width: 940px) {
-  #speakers .people-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-}
-
-/* Organizers: six people as two balanced rows of 3 (auto-fit would leave 5 + 1) */
-#organizers .people-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1.5rem; }
+/* Speakers and organizers on the homepage: balanced rows of 3 (auto-fit would leave 5 + 1) */
+#speakers .people-grid, #organizers .people-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1.5rem; }
 @media (max-width: 560px) {
-  #organizers .people-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  #speakers .people-grid, #organizers .people-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
 }
 
 .person {
@@ -447,11 +441,127 @@ main { padding-bottom: 3.5rem; }
 .paper-list { list-style: none; max-width: 52rem; margin: 0; padding: 0; }
 .paper { padding: 1.15rem 0 1.1rem; border-bottom: 1px solid var(--border); }
 .paper:last-child { border-bottom: 0; }
-.paper-title {
+.section .paper-title {
+  margin: 0;
   font-family: var(--display-font);
   font-size: 1.18rem; font-weight: 700; line-height: 1.35;
   color: var(--accent);
 }
-.paper-title:hover { color: var(--accent-light); text-decoration: none; }
 .paper-authors { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+/* icon links under each paper: OpenReview, and OpenPrint where archived */
+.paper-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0; }
+.paper-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.16rem 0.6rem 0.16rem 0.3rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: #fbfcfe; color: var(--muted);
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.4;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.paper-link::before {
+  content: ""; flex: none; width: 1.15rem; height: 1.15rem;
+  background: center / contain no-repeat;
+}
+.paper-link:hover { text-decoration: none; background: #fff; }
+.paper-link:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+.paper-link-openreview::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%238c1b13'/%3E%3Ctext x='12' y='16' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='10.5' font-weight='700' fill='%23fff'%3EOR%3C/text%3E%3C/svg%3E");
+}
+.paper-link-openreview:hover { color: #8c1b13; border-color: #d9b4b0; }
+.paper-link-openprint::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 3 190 190'%3E%3Cpath fill='%2311110f' fill-rule='evenodd' d='M100 5A93 93 0 1 1 100 191A93 93 0 1 1 100 5ZM95 46.5A38 38 0 0 0 95 122.5ZM106 74A38 38 0 0 1 106 150Z'/%3E%3C/svg%3E");
+}
+.paper-link-openprint:hover { color: #11110f; border-color: #b9bec6; }
+
+/* collapsed note for authors, quiet until opened */
+.paper-note { max-width: 52rem; margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.paper-note summary {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  list-style: none; cursor: pointer; user-select: none;
+  transition: color 0.15s ease;
+}
+.paper-note summary::-webkit-details-marker { display: none; }
+.paper-note summary::before {
+  content: ""; width: 0.36em; height: 0.36em; margin: 0 0.15em;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg); transition: transform 0.15s ease;
+}
+.paper-note[open] summary::before { transform: rotate(45deg); }
+.paper-note summary:hover, .paper-note[open] summary { color: var(--accent); }
+.paper-note ol {
+  margin: 0.6rem 0 0; padding: 0.7rem 1rem 0.7rem 2.4rem;
+  border-left: 2px solid var(--border); background: var(--accent-bg);
+  border-radius: 0 6px 6px 0; line-height: 1.6;
+}
+.paper-note li + li { margin-top: 0.3rem; }
 .paper-empty { color: var(--muted); font-style: italic; margin: 1.5rem 0; }
+
+/* ---------- Outstanding papers (outstanding-papers.html) ---------- */
+
+.award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 2rem 0 0; }
+.award-card {
+  position: relative; overflow: hidden; text-align: center;
+  padding: 2rem 1.6rem 1.8rem; border-radius: 12px; color: #fff;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(201, 162, 39, 0.22), transparent 60%),
+    linear-gradient(160deg, var(--hero-grad-a), #1f4e79);
+  box-shadow: 0 10px 26px rgba(15, 35, 60, 0.18);
+}
+.award-card::after {   /* hairline gold frame */
+  content: ""; position: absolute; inset: 7px; border-radius: 7px;
+  border: 1px solid rgba(201, 162, 39, 0.45); pointer-events: none;
+}
+/* logo lockup: AIM leads, NeurIPS sits beside it as a quieter partner mark */
+.award-logos { display: flex; align-items: flex-end; justify-content: center; margin: 0 0 0.7rem; }
+.award-logo { display: block; width: auto; height: 2.3rem; }
+.award-logo-neurips {
+  display: block; width: auto; height: 1.5rem; box-sizing: content-box;
+  margin-left: 0.85rem; padding-left: 0.85rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  filter: brightness(0) invert(1); opacity: 0.6;
+}
+.award-workshop { margin: 0 0 1.3rem; font-size: 0.82rem; line-height: 1.4; color: rgba(255, 255, 255, 0.78); }
+.award-track {
+  margin: 0; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: #e9cf74;
+}
+.section .award-name {
+  margin: 0.35rem 0 0; padding: 0; border: 0;
+  font-family: var(--display-font); font-size: 1.45rem; font-weight: 700; line-height: 1.2; color: #fff;
+}
+.award-status {
+  display: inline-block; margin: 1.1rem 0 0; padding: 0.28rem 0.85rem;
+  border: 1px solid rgba(233, 207, 116, 0.6); border-radius: 999px;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; color: #f3e3a6;
+}
+
+.award-when {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem 2rem;
+  margin: 1.6rem 0 1.2rem; padding: 1.2rem 1.5rem;
+  background: var(--accent-bg); border-left: 4px solid var(--gold); border-radius: 8px;
+}
+.award-when p { margin: 0; }
+.award-when-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a6d0b; }
+.award-when-main { font-family: var(--display-font); font-size: 1.3rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem !important; }
+.award-when-sub { color: var(--muted); font-size: 0.95rem; }
+.award-clock { display: flex; gap: 0.5rem; }
+.award-clock[hidden] { display: none; }
+.award-clock div {
+  min-width: 3.9rem; padding: 0.5rem 0.4rem 0.45rem; text-align: center;
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+}
+.award-clock b {
+  display: block; font-family: var(--display-font); font-size: 1.55rem; line-height: 1.1;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.award-clock span { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+.award-foot { margin: 0 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 760px) {
+  .award-grid { grid-template-columns: 1fr; }
+  .award-card { padding: 1.7rem 1.2rem 1.5rem; }
+  .award-when { padding: 1rem 1.1rem; }
+  .award-clock div { min-width: 3.3rem; }
+}
