@@ -469,6 +469,8 @@ main { padding-bottom: 3.5rem; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%238c1b13'/%3E%3Ctext x='12' y='16' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='10.5' font-weight='700' fill='%23fff'%3EOR%3C/text%3E%3C/svg%3E");
 }
 .paper-link-openreview:hover { color: #8c1b13; border-color: #d9b4b0; }
+.paper-link-neurips::before { background-image: url("assets/neurips-mark.svg"); background-size: 88%; }
+.paper-link-neurips:hover { color: #68448b; border-color: #cdbfd9; }
 .paper-link-openprint::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 3 190 190'%3E%3Cpath fill='%2311110f' fill-rule='evenodd' d='M100 5A93 93 0 1 1 100 191A93 93 0 1 1 100 5ZM95 46.5A38 38 0 0 0 95 122.5ZM106 74A38 38 0 0 1 106 150Z'/%3E%3C/svg%3E");
 }
